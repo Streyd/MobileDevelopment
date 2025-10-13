@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Task_4</string>
+    <string name="app_name">Task5</string>
     <string name="login_title">Вход в приложение</string>
     <string name="login_hint">Логин</string>
     <string name="password_hint">Пароль</string>
