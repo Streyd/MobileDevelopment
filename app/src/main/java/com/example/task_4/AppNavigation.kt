@@ -4,6 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import kotlinx.serialization.Serializable
+
+
+@Serializable
+object Login
+
+@Serializable
+object Success
 
 @Composable
 fun AppNavigation() {
@@ -13,17 +21,17 @@ fun AppNavigation() {
         navController = navController,
         startDestination = "login_screen"
     ) {
-        composable("login_screen") {
+        composable<Login> {
             LoginScreen(
                 onNavigateToSuccess = {
-                    navController.navigate("success_screen")
+                    navController.navigate(Success)
                 }
             )
         }
-        composable("success_screen") {
+        composable<Success> {
             SuccessScreen(
                 onBack = { navController.popBackStack() },
-                onNavigateToLogin = { navController.navigate("login_screen") }
+                onNavigateToLogin = { navController.navigate(Login) }
             )
         }
     }

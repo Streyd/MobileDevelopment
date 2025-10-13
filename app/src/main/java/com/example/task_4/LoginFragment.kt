@@ -21,7 +21,6 @@ fun LoginScreen(onNavigateToSuccess: () -> Unit) {
     var passwordVisible by remember { mutableStateOf(false) }
     var loginError by remember { mutableStateOf(false) }
 
-    val context = LocalContext.current
 
     Column(
         modifier = Modifier
