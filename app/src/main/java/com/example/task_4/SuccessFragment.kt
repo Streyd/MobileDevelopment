@@ -1,49 +1,49 @@
 package com.example.task_4
 
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.fragment.app.Fragment
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+class SuccessFragment : Fragment() {
 
+    // интерфейс колбэков, который хост (в нашем случае - код в Compose NavHost) установит перед добавлением фрагмента
+    interface Callbacks {
+        fun onBack()
+        fun onNavigateToLogin()
+    }
 
-@Composable
-fun SuccessScreen(onBack: () -> Unit, onNavigateToLogin: () -> Unit) {
+    // публичное поле для передачи колбэков
+    var callbacks: Callbacks? = null
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = "Вы успешно вошли",
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(bottom = 32.dp)
-        )
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        // Inflate простую разметку (ниже — код файла fragment_success.xml)
+        return inflater.inflate(R.layout.fragment_success, container, false)
+    }
 
-        Button(
-            onClick = onNavigateToLogin,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-        ) {
-            Text(
-                text = "Выйти",
-                style = MaterialTheme.typography.labelLarge
-            )
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val txt = view.findViewById<TextView>(R.id.success_text)
+        val btnLogout = view.findViewById<Button>(R.id.btn_logout)
+        val btnBack = view.findViewById<Button>(R.id.btn_back)
+
+        txt.text = "Вы успешно вошли"
+
+        btnLogout.setOnClickListener {
+            // Навигация на экран логина (Compose NavController будет вызван через колбэк)
+            callbacks?.onNavigateToLogin()
         }
 
+        btnBack.setOnClickListener {
+            callbacks?.onBack()
+        }
     }
 }
