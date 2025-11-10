@@ -12,19 +12,17 @@ ktorClientContentNegotiation = "3.3.2"
 ktorClientCore = "3.3.2"
 ktorClientOkhttp = "3.3.2"
 ktorSerializationKotlinxJson = "3.3.2"
-lifecycleRuntimeKtx = "2.9.3"
-activityCompose = "1.10.1"
-composeBom = "2024.09.00"
+lifecycleRuntimeKtx = "2.9.4"
+activityCompose = "1.11.0"
+composeBom = "2025.11.00"
 material = "1.13.0"
-navigationComposeVersion = "2.7.7"
-navigationFragmentKtx = "2.9.5"
-navigationCompose = "2.9.5"
+navigationFragmentKtx = "2.9.6"
+navigationCompose = "2.9.6"
 roomRuntime = "2.8.3"
 
 [libraries]
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
-androidx-navigation-compose-v277 = { module = "androidx.navigation:navigation-compose", version.ref = "navigationComposeVersion" }
 androidx-navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
 androidx-navigation-ui-ktx = { module = "androidx.navigation:navigation-ui-ktx", version.ref = "navigationFragmentKtx" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomRuntime" }

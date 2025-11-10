@@ -11,7 +11,7 @@ object Converters {
     @TypeConverter
     @JvmStatic
     fun fromStringList(list: List<String>?): String =
-        list?.let { json.encodeToString(ListSerializer(String.serializer()), it) } ?: "[]"
+        list?.let { json.encodeToString(ListSerializer(String.Companion.serializer()), it) } ?: "[]"
 
     @TypeConverter
     @JvmStatic

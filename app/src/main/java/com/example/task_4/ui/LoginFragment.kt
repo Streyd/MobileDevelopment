@@ -1,4 +1,4 @@
-package com.example.task_4
+package com.example.task_4.ui
 
 
 import androidx.compose.foundation.layout.*

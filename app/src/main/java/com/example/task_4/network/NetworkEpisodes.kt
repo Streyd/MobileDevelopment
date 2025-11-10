@@ -1,7 +1,7 @@
 package com.example.task_4.network
 
-import io.ktor.client.call.*
-import io.ktor.client.request.*
+import io.ktor.client.call.body
+import io.ktor.client.request.get
 
 object NetworkEpisodes {
     private const val BASE = "https://rickandmortyapi.com/api"

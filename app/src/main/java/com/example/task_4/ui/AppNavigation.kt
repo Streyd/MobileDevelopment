@@ -1,4 +1,4 @@
-package com.example.task_4
+package com.example.task_4.ui
 
 import android.view.View
 import android.view.ViewGroup.LayoutParams
@@ -6,14 +6,13 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentContainerView
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.task_4.ui.EpisodesFragment
+import com.example.task_4.ui.theme.EpisodesFragment
 
 @Composable
 fun AppNavigation() {

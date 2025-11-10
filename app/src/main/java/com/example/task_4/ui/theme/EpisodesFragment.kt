@@ -1,4 +1,4 @@
-package com.example.task_4.ui
+package com.example.task_4.ui.theme
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -12,6 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.task_4.R
+import com.example.task_4.ui.EpisodesAdapter
+import com.example.task_4.ui.EpisodesViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 

@@ -11,7 +11,7 @@ interface EpisodeDao {
     @Query("SELECT * FROM episodes ORDER BY id ASC")
     fun getAllFlow(): Flow<List<EpisodeEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.Companion.REPLACE)
     suspend fun insertAll(items: List<EpisodeEntity>)
 
     @Query("SELECT COUNT(*) FROM episodes")
