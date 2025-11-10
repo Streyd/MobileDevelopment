@@ -1,35 +1,45 @@
 package com.example.task_4.ui
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.task_4.data.AppDatabase
+import com.example.task_4.repository.EpisodesRepository
 import com.example.task_4.network.Episode
-import com.example.task_4.network.EpisodesRepository
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
 
-sealed interface EpisodesUiState {
-    object Loading : EpisodesUiState
-    data class Success(val items: List<Episode>) : EpisodesUiState
-    data class Error(val message: String) : EpisodesUiState
-}
+class EpisodesViewModel(application: Application) : AndroidViewModel(application) {
+    private val db = AppDatabase.getInstance(application)
+    private val repo = EpisodesRepository(db.episodeDao())
 
-class EpisodesViewModel : ViewModel() {
-    private val _uiState = MutableStateFlow<EpisodesUiState>(EpisodesUiState.Loading)
-    val uiState: StateFlow<EpisodesUiState> = _uiState
+    val episodesStateFlow: StateFlow<List<Episode>> =
+        repo.observeLocal()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    private val _isLoading = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val isLoading = _isLoading
 
     init {
-        loadEpisodes()
+        viewModelScope.launch {
+            if (repo.isLocalEmpty()) {
+                refresh()
+            }
+        }
     }
 
-    fun loadEpisodes(page: Int = 1) {
-        _uiState.value = EpisodesUiState.Loading
+    fun refresh(page: Int = 1) {
         viewModelScope.launch {
+            _isLoading.value = true
             try {
-                val resp = EpisodesRepository.fetchEpisodes(page)
-                _uiState.value = EpisodesUiState.Success(resp.results)
+                repo.refreshFromNetwork(page)
             } catch (e: Exception) {
-                _uiState.value = EpisodesUiState.Error(e.localizedMessage ?: "Ошибка загрузки")
+                e.printStackTrace()
+            } finally {
+                _isLoading.value = false
             }
         }
     }

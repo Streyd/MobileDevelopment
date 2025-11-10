@@ -34,25 +34,22 @@ class EpisodesFragment : Fragment() {
         rv.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {
-            vm.uiState.collectLatest { state ->
-                when (state) {
-                    is EpisodesUiState.Loading -> {
-                        progress.visibility = View.VISIBLE
-                        rv.visibility = View.GONE
-                        tvError.visibility = View.GONE
-                    }
-                    is EpisodesUiState.Success -> {
-                        progress.visibility = View.GONE
-                        rv.visibility = View.VISIBLE
-                        tvError.visibility = View.GONE
-                        adapter.submitList(state.items)
-                    }
-                    is EpisodesUiState.Error -> {
-                        progress.visibility = View.GONE
-                        rv.visibility = View.GONE
-                        tvError.visibility = View.VISIBLE
-                        tvError.text = state.message
-                    }
+            vm.episodesStateFlow.collectLatest { list ->
+                adapter.submitList(list)
+
+                if (list.isEmpty()) {
+                    rv.visibility = View.GONE
+                } else {
+                    rv.visibility = View.VISIBLE
+                }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            vm.isLoading.collectLatest { loading ->
+                progress.visibility = if (loading) View.VISIBLE else View.GONE
+                if (loading) {
+                    tvError.visibility = View.GONE
                 }
             }
         }
