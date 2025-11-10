@@ -6,11 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.task_4.data.AppDatabase
 import com.example.task_4.repository.EpisodesRepository
 import com.example.task_4.network.Episode
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.map
 
 class EpisodesViewModel(application: Application) : AndroidViewModel(application) {
     private val db = AppDatabase.getInstance(application)
@@ -20,8 +20,8 @@ class EpisodesViewModel(application: Application) : AndroidViewModel(application
         repo.observeLocal()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    private val _isLoading = kotlinx.coroutines.flow.MutableStateFlow(false)
-    val isLoading = _isLoading
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
 
     init {
         viewModelScope.launch {

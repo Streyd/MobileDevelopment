@@ -10,9 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.task_4.R
 import com.example.task_4.network.Episode
 
-class EpisodesAdapter(
-    private val onItemClick: (Episode) -> Unit = {}
-) : ListAdapter<Episode, EpisodesAdapter.EpisodeVH>(EpisodeDiff) {
+class EpisodesAdapter() : ListAdapter<Episode, EpisodesAdapter.EpisodeVH>(EpisodeDiff) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EpisodeVH {
         val v = LayoutInflater.from(parent.context).inflate(R.layout.item_episode, parent, false)
@@ -22,7 +20,7 @@ class EpisodesAdapter(
     override fun onBindViewHolder(holder: EpisodeVH, position: Int) {
         val item = getItem(position)
         holder.bind(item)
-        holder.itemView.setOnClickListener { onItemClick(item) }
+
     }
 
     class EpisodeVH(itemView: View) : RecyclerView.ViewHolder(itemView) {

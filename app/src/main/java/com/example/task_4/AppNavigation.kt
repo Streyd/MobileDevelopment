@@ -33,7 +33,6 @@ fun AppNavigation() {
 
         composable("success_screen") {
             val fragmentActivity = LocalActivity.current as? FragmentActivity
-            val context = LocalContext.current
 
             AndroidView(factory = { ctx ->
                 val container = FragmentContainerView(ctx).apply {

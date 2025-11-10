@@ -17,8 +17,10 @@ import kotlinx.coroutines.launch
 
 class EpisodesFragment : Fragment() {
 
-    private val vm: EpisodesViewModel by viewModels()
-    private lateinit var adapter: EpisodesAdapter
+    private val episodesViewModel: EpisodesViewModel by viewModels()
+    private val adapter: EpisodesAdapter by lazy {
+        EpisodesAdapter()
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         return inflater.inflate(R.layout.fragment_episodes, container, false)
@@ -34,7 +36,7 @@ class EpisodesFragment : Fragment() {
         rv.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {
-            vm.episodesStateFlow.collectLatest { list ->
+            episodesViewModel.episodesStateFlow.collectLatest { list ->
                 adapter.submitList(list)
 
                 if (list.isEmpty()) {
@@ -46,7 +48,7 @@ class EpisodesFragment : Fragment() {
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            vm.isLoading.collectLatest { loading ->
+            episodesViewModel.isLoading.collectLatest { loading ->
                 progress.visibility = if (loading) View.VISIBLE else View.GONE
                 if (loading) {
                     tvError.visibility = View.GONE
